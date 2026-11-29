@@ -1,0 +1,67 @@
+
+{% extends 'pages/base.html' %}
+
+{% block title %}
+{{ project.name }} | Project Details
+{% endblock %}
+
+{% block content %}
+
+<section class="project-detail-page">
+
+    <div class="container">
+
+        <div class="project-detail-header">
+
+            <span class="project-label">
+                FEATURED PROJECT
+            </span>
+
+            <h1>{{ project.name }}</h1>
+
+            <p>
+                Project Overview and Technical Information
+            </p>
+
+        </div>
+
+        <div class="project-detail-card">
+
+            <div class="project-detail-section">
+
+                <h2>About This Project</h2>
+
+                <p>{{ project.description }}</p>
+
+            </div>
+
+            <div class="project-detail-info">
+
+                <div class="detail-item">
+                    <span>Technology</span>
+                    <h3>{{ project.technology }}</h3>
+                </div>
+
+                <div class="detail-item">
+                    <span>Project Year</span>
+                    <h3>{{ project.year }}</h3>
+                </div>
+
+            </div>
+
+            <div class="project-detail-actions">
+
+                <a href="{% url 'pages:project_list' %}"
+                   class="btn btn-primary">
+                    ← Back to Projects
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

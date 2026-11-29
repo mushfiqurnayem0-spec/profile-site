@@ -1,0 +1,55 @@
+
+{% extends 'pages/base.html' %}
+
+{% block title %}
+Home | My Portfolio
+{% endblock %}
+
+
+
+
+{% block content %}
+<section>
+
+
+
+    <h1>Add New Project</h1>
+
+   <form method="POST">
+    {% csrf_token %}
+
+    <p>
+        {{ form.name.label_tag }}
+        {{ form.name }}
+        {{ form.name.errors }}
+    </p>
+
+    <p>
+        {{ form.description.label_tag }}
+        {{ form.description }}
+        {{ form.description.errors }}
+    </p>
+
+    <p>
+        {{ form.technology.label_tag }}
+        {{ form.technology }}
+        {{ form.technology.errors }}
+    </p>
+
+    <p>
+        {{ form.year.label_tag }}
+        {{ form.year }}
+        {{ form.year.errors }}
+    </p>
+
+    {% if form.non_field_errors %}
+        {{ form.non_field_errors }}
+    {% endif %}
+
+    <button type="submit">Add Project</button>
+</form>
+    
+</section>
+{% endblock %}
+
+</html>

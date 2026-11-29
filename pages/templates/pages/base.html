@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Mushfiqur Rahman | Portfolio{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'pages/css/style.css' %}">
+
+    <script src="{% static 'pages/js/main.js' %}" defer></script>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="site-header">
+
+        <nav class="navbar">
+
+            <a href="{% url 'pages:home' %}" class="brand">
+                Mushfiqur<span>.</span>
+            </a>
+
+            <!-- MOBILE MENU BUTTON -->
+            <button
+                class="menu-toggle"
+                id="menu-toggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-controls="primary-navigation"
+                aria-expanded="false"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- NAVIGATION LINKS -->
+            <ul class="nav-links" id="primary-navigation">
+
+                <li>
+                    {% if request.resolver_match.url_name == 'home' %}
+                        <a href="#home" data-section="home" class="active">Home</a>
+                    {% else %}
+                        <a href="{% url 'pages:home' %}">Home</a>
+                    {% endif %}
+                </li>
+
+                <li>
+                    {% if request.resolver_match.url_name == 'home' %}
+                        <a href="#about" data-section="about">About</a>
+                    {% else %}
+                        <a href="{% url 'pages:about' %}">About</a>
+                    {% endif %}
+                </li>
+
+                <li>
+                    {% if request.resolver_match.url_name == 'home' %}
+                        <a href="#skills" data-section="skills">Skills</a>
+                    {% else %}
+                        <a href="{% url 'pages:skills' %}"
+                           class="{% if request.resolver_match.url_name == 'skills' %}active{% endif %}">
+                            Skills
+                        </a>
+                    {% endif %}
+                </li>
+
+                <li>
+                    {% if request.resolver_match.url_name == 'home' %}
+                        <a href="#contact" data-section="contact">Contact</a>
+                    {% else %}
+                        <a href="{% url 'pages:contact' %}"
+                           class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">
+                            Contact
+                        </a>
+                    {% endif %}
+                </li>
+
+            </ul>
+
+            <!-- ACCOUNT -->
+            <div class="nav-account">
+
+                {% if user.is_authenticated %}
+
+                    <span class="welcome-text">
+                        Welcome, {{ user.username }}
+                    </span>
+
+                    <form method="POST" action="{% url 'logout' %}">
+                        {% csrf_token %}
+
+                        <button type="submit" class="logout-btn">
+                            Logout
+                        </button>
+                    </form>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}" class="login-btn">
+                        Login
+                    </a>
+
+                {% endif %}
+
+                <!-- THEME BUTTON -->
+                <button
+                    type="button"
+                    class="theme-toggle"
+                    id="theme-toggle"
+                    aria-label="Switch color theme"
+                >
+                    ☀
+                </button>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+                <h3>Mushfiqur<span>.</span></h3>
+                <p>Python & Django Developer</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="{% url 'pages:home' %}">Home</a>
+                <a href="{% url 'pages:about' %}">About</a>
+                <a href="{% url 'pages:skills' %}">Skills</a>
+                <a href="{% url 'pages:contact' %}">Contact</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Mushfiqur Rahman. All rights reserved.</p>
+            <p>Designed & Developed with Django</p>
+        </div>
+
+    </footer>
+
+
+    <!-- BACK TO TOP BUTTON -->
+    <button
+        type="button"
+        id="back-to-top"
+        class="back-to-top"
+        aria-label="Back to top"
+    >
+        ↑
+    </button>
+
+</body>
+</html>

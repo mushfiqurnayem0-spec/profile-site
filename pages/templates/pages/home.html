@@ -1,0 +1,331 @@
+
+{% extends 'pages/base.html' %}
+{% load static %}
+
+{% block title %}
+Home | Mushfiqur Rahman Portfolio
+{% endblock %}
+
+{% block content %}
+
+<!-- ==========================
+     HOME HERO SECTION
+========================== -->
+
+<section id="home" class="hero">
+
+    <div class="hero-container">
+
+        <div class="hero-content">
+
+            <p class="intro">Hello, I'm</p>
+
+            <h1>
+                Mushfiqur <span>Rahman</span>
+            </h1>
+
+            <h2 class="typing-heading">
+    <span id="typing-text">Data Analysis & Frappe ErpNext</span>
+    <span class="typing-cursor">|</span>
+</h2>
+
+            {% if is_available %}
+                <p class="hero-description">
+                    I am available for work. I build professional
+                    web applications using Python and Django. And I also Working Frappe ERPNext,
+                     Building ERP Solutioins.
+                </p>
+            {% else %}
+                <p class="hero-description">
+                    Currently unavailable for work.
+                </p>
+            {% endif %}
+
+            <p class="hero-description">
+                Location: {{ city|upper }}
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#projects" class="btn btn-primary">
+                    View My Projects
+                </a>
+
+                <a href="#contact" class="btn btn-outline">
+                    Contact Me
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img
+                src="{% static 'pages/images/profile.png' %}"
+                alt="Mushfiqur Rahman"
+            >
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================
+     ABOUT SECTION
+========================== -->
+
+<section id="about" class="section">
+
+    <div class="container">
+
+        <h2 class="section-title">About Me</h2>
+
+        <p class="section-subtitle">
+            Get to know me
+        </p>
+
+        <p>
+            Hello! My name is Mushfiqur Rahman.
+            I am passionate about programming,
+            web development and technology.
+        </p>
+
+        <p>
+            I work with Python and Django to build
+            professional web applications.
+        </p>
+
+        <p>
+            My goal is to become a professional
+            Python and Django Full Stack Developer.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================
+     SKILLS SECTION
+========================== -->
+
+
+<section id="skills" class="section">
+
+    <div class="container">
+
+        <h2 class="section-title">My Skills</h2>
+
+        <p class="section-subtitle">
+            Technologies I use to build web applications
+        </p>
+
+        <div class="skills-grid">
+
+            <div class="skill-card">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+                <h3>Python</h3>
+            </div>
+
+            <div class="skill-card">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="Django">
+                <h3>Django</h3>
+            </div>
+
+            <div class="skill-card">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript">
+                <h3>JavaScript</h3>
+            </div>
+
+            <div class="skill-card">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5">
+                <h3>HTML5</h3>
+            </div>
+
+            <div class="skill-card">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3">
+                <h3>CSS3</h3>
+            </div>
+
+            <div class="skill-card">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git">
+                <h3>Git</h3>
+            </div>
+            <div class="skill-card">
+    <div class="skill-icon-text">F</div>
+    <h3>Frappe</h3>
+</div>
+
+<div class="skill-card">
+    <div class="skill-icon-text">E</div>
+    <h3>ERPNext</h3>
+</div>
+
+<div class="skill-card">
+    <div class="skill-icon-text">BI</div>
+    <h3>Power BI</h3>
+</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================
+     PROJECTS SECTION
+========================== -->
+
+
+<section id="projects" class="section">
+
+    <div class="container">
+
+        <h2 class="section-title">Featured Projects</h2>
+
+        <p class="section-subtitle">
+            Some of my recent development work
+        </p>
+
+        <div class="project-grid">
+
+            <article class="project-card">
+
+                <div class="project-number">01</div>
+
+                <h3>Personal Portfolio Website</h3>
+
+                <p>
+                    A professional personal portfolio website
+                    built to showcase my skills, experience
+                    and development projects.
+                </p>
+
+                <div class="project-technologies">
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">Django</span>
+                    <span class="tech-badge">HTML</span>
+                    <span class="tech-badge">CSS</span>
+                </div>
+
+            </article>
+
+            <article class="project-card">
+
+                <div class="project-number">02</div>
+
+                <h3>NewsTruth</h3>
+
+                <p>
+                    A web development project focused on
+                    building a structured and user-friendly
+                    web application.
+                </p>
+
+                <div class="project-technologies">
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">Django</span>
+                    <span class="tech-badge">FastAPI</span>
+                </div>
+
+            </article>
+
+        </div>
+
+        <div class="hero-buttons">
+
+            <a href="{% url 'pages:project_list' %}"
+               class="btn btn-primary">
+                Explore All Projects
+            </a>
+
+        </div>
+
+        {% if user.is_staff %}
+            <p>
+                <a href="{% url 'pages:add_project' %}">
+                    Add New Project
+                </a>
+            </p>
+        {% endif %}
+
+    </div>
+
+</section>
+
+<!-- ==========================
+     CONTACT SECTION
+========================== -->
+
+
+<section id="contact" class="section">
+
+    <div class="container">
+
+        <h2 class="section-title">Let's Work Together</h2>
+
+        <p class="section-subtitle">
+            Have a project in mind? Let's discuss it.
+        </p>
+
+        <div class="contact-grid">
+
+            <div class="contact-info">
+
+                <h3>Get In Touch</h3>
+
+                <p>
+                    I am interested in building professional
+                    web applications and working on exciting
+                    development projects.
+                </p>
+
+                <div class="contact-item">
+                    <span class="contact-label">Email</span>
+                    <p>mushfiqur@example.com</p>
+                </div>
+
+                <div class="contact-item">
+                    <span class="contact-label">Location</span>
+                    <p>Dhaka, Bangladesh</p>
+                </div>
+
+                <div class="contact-item">
+                    <span class="contact-label">Profession</span>
+                    <p>Python & Django Developer</p>
+                </div>
+
+            </div>
+
+            <div class="contact-action">
+
+                <div class="contact-action-content">
+
+                    <h3>Have an Idea?</h3>
+
+                    <p>
+                        Let's turn your idea into a
+                        professional web application.
+                    </p>
+
+                    <a href="{% url 'pages:contact' %}"
+                       class="btn btn-primary">
+                        Send Me a Message
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+{% endblock %}
