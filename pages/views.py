@@ -130,3 +130,4 @@ def contact(request):
     )
 
 # Contact page development in feature-contact branch
+# About page development in feature-about branch
